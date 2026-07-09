@@ -1,0 +1,20 @@
+From: Lynx Project
+Subject: [PATCH] unix/unxcfg.h: Remove conflicting gmtime/localtime declarations
+
+GCC 15 with C23 treats K&R-style declarations like
+`struct tm *gmtime(), *localtime();` as conflicting with the
+proper declarations from <time.h>. Since <time.h> is already
+included, these redundant declarations are removed.
+
+Upstream-Status: Inappropriate [OE-Specific]
+---
+--- a/unix/unxcfg.h
++++ b/unix/unxcfg.h
+@@ -117,7 +117,6 @@
+ #  endif
+ #else
+ #  include <time.h>
+-   struct tm *gmtime(), *localtime();
+ #endif
+ 
+ #if (defined(BSD4_4) || (defined(SYSV) && defined(MODERN)))

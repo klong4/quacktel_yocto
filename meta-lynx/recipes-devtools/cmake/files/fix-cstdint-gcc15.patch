@@ -1,0 +1,17 @@
+From: Lynx Project
+Subject: [PATCH] cmcppdap: Add missing cstdint include for GCC 15
+
+GCC 15 requires explicit <cstdint> for uint32_t.
+
+Upstream-Status: Inappropriate [OE-Specific]
+---
+--- a/Utilities/cmcppdap/include/dap/network.h
++++ b/Utilities/cmcppdap/include/dap/network.h
+@@ -17,6 +17,7 @@
+ 
+ #include <functional>
+ #include <memory>
++#include <cstdint>
+ 
+ namespace dap {
+ class ReaderWriter;
