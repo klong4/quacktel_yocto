@@ -4,6 +4,14 @@ with X11 desktop, LVDS display, LAN, WAN (EG916Q), and Bluetooth"
 
 require recipes-fsl/images/imx-image-core.bb
 
+inherit extrausers
+
+EXTRA_USERS_PARAMS = "\
+    useradd -m -d /home/${LYNX_USER} -s /bin/bash \
+            -G sudo,video,audio,render,dialout,plugdev,tty ${LYNX_USER}; \
+    usermod -p '${LYNX_USER_PASSWD_HASH}' ${LYNX_USER}; \
+"
+
 # X11 / Desktop packages
 IMAGE_INSTALL += " \
     packagegroup-core-x11 \
@@ -19,6 +27,9 @@ IMAGE_INSTALL += " \
     xclock \
     xauth \
     dbus \
+    \
+    bash \
+    sudo \
     \
     libgpiod \
     libgpiod-tools \
@@ -37,7 +48,7 @@ IMAGE_INSTALL += " \
     modemmanager \
     linux-firmware \
     bluez5 \
-    bluez5-tools \
+    bluez5-noinst-tools \
     pipewire \
     wireplumber \
 "
