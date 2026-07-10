@@ -1,0 +1,4 @@
+# This layer is only ever consumed on Linux, and meta-lynx is rsynced from a
+# Windows checkout into WSL to build. CRLF would leave \r in bitbake shell
+# functions and make scripts/run-build.sh unrunnable ("/bin/bash^M").
+* text=auto eol=lf
