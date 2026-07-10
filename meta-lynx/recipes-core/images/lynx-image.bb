@@ -4,12 +4,18 @@ with X11 desktop, LVDS display, LAN, WAN (EG916Q), and Bluetooth"
 
 require recipes-fsl/images/imx-image-core.bb
 
+# imx-image-core adds allow-empty-password and empty-root-password to
+# IMAGE_FEATURES. Both accounts below carry a real hash, so drop them --
+# otherwise sshd ships PermitEmptyPasswords yes.
+IMAGE_FEATURES:remove = "allow-empty-password empty-root-password"
+
 inherit extrausers
 
 EXTRA_USERS_PARAMS = "\
     useradd -m -d /home/${LYNX_USER} -s /bin/bash \
             -G sudo,video,audio,render,dialout,plugdev,tty ${LYNX_USER}; \
     usermod -p '${LYNX_USER_PASSWD_HASH}' ${LYNX_USER}; \
+    usermod -p '${LYNX_USER_PASSWD_HASH}' root; \
 "
 
 # X11 / Desktop packages
